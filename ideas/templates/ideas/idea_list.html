@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Idea Hub</title>
+</head>
+<body>
+    <h1>Lista de Ideias</h1>
+
+    {% for idea in ideas %}
+        <div style="border:1px solid #ccc; padding:10px; margin:10px 0;">
+            <h3>{{ idea.title }}</h3>
+            <p>{{ idea.description }}</p>
+            <small>Status: {{ idea.get_status_display }}</small><br>
+            <small>Criado em: {{ idea.created_at }}</small>
+        </div>
+    {% empty %}
+        <p>Ainda não há ideias registadas.</p>
+    {% endfor %}
+</body>
+</html>
